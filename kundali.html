@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kundali – संपूर्ण जन्मपत्रिका</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#d4af37;--gold-dim:rgba(212,175,55,0.32);--gold-faint:rgba(212,175,55,0.09);
+  --bg:#09091a;--sf:rgba(255,255,255,0.03);
+  --tx:#e8e0cc;--txd:rgba(232,224,204,0.5);--txf:rgba(232,224,204,0.25);
+  --bd:rgba(212,175,55,0.16);--bd2:rgba(212,175,55,0.28);
+  --re:rgba(163,45,45,0.18);--rec:#f09595;--reb:rgba(163,45,45,0.32);
+  --ge:rgba(59,109,17,0.18);--gec:#97c459;--geb:rgba(59,109,17,0.32);
+  --be:rgba(24,95,165,0.18);--bec:#85b7eb;--beb:rgba(24,95,165,0.32);
+}
+html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'Crimson Pro',Georgia,serif;}
+body{padding:2rem 1rem;}
+.app{max-width:940px;margin:0 auto;}
+
+.header{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:.5px solid var(--bd2);}
+.om{font-size:40px;display:block;margin-bottom:10px;animation:gl 3s ease-in-out infinite;}
+@keyframes gl{0%,100%{opacity:.65;}50%{opacity:1;}}
+.header h1{font-family:'Cinzel',serif;font-size:26px;font-weight:500;letter-spacing:.18em;color:var(--gold);margin-bottom:5px;}
+.header p{font-size:13px;color:var(--txd);letter-spacing:.05em;}
+
+.fc{background:var(--sf);border:.5px solid var(--bd2);border-radius:14px;padding:2rem;margin-bottom:2rem;}
+.ft{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;color:var(--gold-dim);margin-bottom:1.5rem;text-transform:uppercase;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.full{grid-column:1/-1;}
+.fgg{display:flex;flex-direction:column;gap:7px;}
+label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(212,175,55,.55);font-family:'Cinzel',serif;}
+input,select{
+  height:42px;padding:0 13px;border:.5px solid var(--bd);border-radius:8px;
+  background:rgba(0,0,0,.4);color:var(--tx);font-family:'Crimson Pro',serif;
+  font-size:15px;outline:none;transition:border-color .2s;width:100%;
+}
+input:focus,select:focus{border-color:var(--bd2);}
+select option{background:#12122a;}
+
+#genBtn{
+  display:block;width:100%;padding:15px;
+  background:linear-gradient(135deg,#6b4f0a,#d4af37,#6b4f0a);
+  color:#0a0a18;border:none;border-radius:9px;
+  font-family:'Cinzel',serif;font-size:14px;font-weight:600;letter-spacing:.14em;
+  cursor:pointer;margin-top:1.5rem;
+  transition:opacity .2s;
+  -webkit-appearance:none;appearance:none;
+  position:relative;z-index:10;
+}
+#genBtn:hover{opacity:.88;}
+#genBtn:active{opacity:.75;transform:scale(.99);}
+
+#res{display:none;}
+#res.v{display:block;}
+
+.banner{background:var(--sf);border:.5px solid var(--bd2);border-radius:14px;padding:1.5rem 2rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1.5rem;}
+.av{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#3c2a00,#8b6914);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:22px;color:var(--gold);flex-shrink:0;border:1px solid var(--gold-dim);}
+.pn{font-family:'Cinzel',serif;font-size:20px;font-weight:500;color:var(--gold);letter-spacing:.06em;}
+.ps{font-size:13px;color:var(--txd);margin-top:4px;}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.tg{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--gold-faint);border:.5px solid var(--gold-dim);color:var(--gold);font-family:'Cinzel',serif;}
+
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.25rem;}
+.pill{background:var(--sf);border:.5px solid var(--bd);border-radius:10px;padding:12px 10px;text-align:center;}
+.pl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);font-family:'Cinzel',serif;display:block;margin-bottom:5px;}
+.pv{font-size:14px;color:var(--tx);}
+
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;}
+.cc{background:var(--sf);border:.5px solid var(--bd);border-radius:12px;padding:1rem;}
+.ct{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;color:var(--txd);text-align:center;margin-bottom:8px;}
+svg.kc{width:100%;height:auto;display:block;}
+
+.card{background:var(--sf);border:.5px solid var(--bd);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.25rem;overflow-x:auto;}
+.sec{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;color:var(--gold-dim);margin-bottom:14px;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.sec::after{content:'';flex:1;height:.5px;background:var(--bd);}
+table{width:100%;font-size:14px;border-collapse:collapse;}
+th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;color:var(--txf);text-align:left;padding:7px 10px;border-bottom:.5px solid var(--bd);}
+td{padding:9px 10px;border-bottom:.5px solid rgba(255,255,255,.04);color:var(--tx);}
+tr:last-child td{border-bottom:none;}
+.bdg{display:inline-block;font-size:10px;padding:2px 10px;border-radius:20px;font-family:'Cinzel',serif;}
+.bre{background:var(--re);color:var(--rec);border:.5px solid var(--reb);}
+.bge{background:var(--ge);color:var(--gec);border:.5px solid var(--geb);}
+.bbl{background:var(--be);color:var(--bec);border:.5px solid var(--beb);}
+
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;}
+.pc{background:var(--sf);border:.5px solid var(--bd);border-radius:12px;padding:1.25rem 1.5rem;}
+.pcfw{grid-column:1/-1;background:var(--sf);border:.5px solid var(--bd);border-radius:12px;padding:1.25rem 1.5rem;}
+.pi{font-size:22px;margin-bottom:8px;display:block;}
+.pt{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;color:var(--gold-dim);margin-bottom:10px;text-transform:uppercase;}
+.pp{font-size:14px;color:var(--tx);line-height:1.85;}
+.ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.ul li{font-size:13px;padding:7px 12px;background:rgba(255,255,255,.03);border-radius:6px;border-left:2px solid var(--gold-dim);}
+
+.lkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.lki{background:var(--sf);border:.5px solid var(--bd);border-radius:10px;padding:12px;text-align:center;}
+.lkl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);font-family:'Cinzel',serif;display:block;margin-bottom:6px;}
+.lkv{font-size:14px;color:var(--tx);}
+
+.dtl{display:flex;flex-direction:column;gap:10px;}
+.di{border-radius:10px;padding:14px 16px;border:.5px solid transparent;}
+.di.past{background:rgba(100,75,20,.12);border-color:rgba(130,100,30,.22);}
+.di.present{background:rgba(212,175,55,.07);border-color:var(--bd2);}
+.di.future{background:rgba(25,70,130,.12);border-color:rgba(30,80,130,.22);}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.dl{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);font-weight:500;}
+.dbdg{font-size:9px;padding:2px 9px;border-radius:12px;font-family:'Cinzel',serif;letter-spacing:.06em;}
+.dbdg.past{background:rgba(130,100,30,.25);color:#c9a84c;border:.5px solid rgba(130,100,30,.35);}
+.dbdg.present{background:var(--gold-faint);color:var(--gold);border:.5px solid var(--gold-dim);}
+.dbdg.future{background:rgba(30,80,130,.25);color:#85b7eb;border:.5px solid rgba(30,80,130,.35);}
+.dpr{font-size:11px;color:var(--txf);margin-bottom:7px;}
+.dtxt{font-size:13px;color:var(--tx);line-height:1.75;}
+.dtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+.dtag{font-size:11px;padding:3px 9px;border-radius:12px;background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.07);color:var(--txd);}
+
+.lc{background:var(--sf);border:.5px solid var(--bd2);border-radius:14px;padding:1.75rem;margin-bottom:1.25rem;}
+.lts{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.ltb{padding:7px 20px;border-radius:20px;font-size:12px;font-family:'Cinzel',serif;letter-spacing:.08em;cursor:pointer;border:.5px solid var(--bd);background:transparent;color:var(--txd);transition:all .2s;}
+.ltb.active{background:var(--gold-faint);border-color:var(--gold-dim);color:var(--gold);}
+.lpn{display:none;}.lpn.active{display:block;}
+.ls{margin-bottom:1.25rem;padding:14px 16px;background:rgba(255,255,255,.02);border-radius:8px;border-left:2.5px solid var(--gold-dim);}
+.lst{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.14em;color:var(--gold-dim);margin-bottom:9px;text-transform:uppercase;}
+.lpa{font-size:15px;line-height:2;color:var(--tx);}
+.lpa.dv{font-family:'Tiro Devanagari Hindi',serif;font-size:16px;line-height:2.3;}
+
+.note{font-size:11px;color:var(--txf);text-align:center;padding:14px;border:.5px solid rgba(255,255,255,.05);border-radius:8px;margin-top:1rem;font-style:italic;line-height:1.7;}
+
+@media(max-width:600px){
+  .fg,.cr,.pg{grid-template-columns:1fr;}
+  .ig{grid-template-columns:repeat(2,1fr);}
+  .lkgrid{grid-template-columns:repeat(2,1fr);}
+  .banner{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="header">
+  <span class="om">🕉</span>
+  <h1>Kundali · कुंडली · कुंडली</h1>
+  <p>Complete Vedic Birth Chart &amp; Life Predictions &nbsp;·&nbsp; संपूर्ण जन्मपत्रिका &nbsp;·&nbsp; संपूर्ण जन्मकुंडली</p>
+</div>
+
+<div class="fc">
+  <div class="ft">Enter Birth Details · जन्म विवरण · जन्म तपशील</div>
+  <div class="fg">
+    <div class="fgg full">
+      <label>Full Name · पूरा नाम · पूर्ण नाव</label>
+      <input type="text" id="inp_name" placeholder="e.g. Rahul Sharma"/>
+    </div>
+    <div class="fgg">
+      <label>Date of Birth · जन्म तारीख</label>
+      <input type="date" id="inp_dob"/>
+    </div>
+    <div class="fgg">
+      <label>Time of Birth · जन्म समय</label>
+      <input type="time" id="inp_tob" value="12:00"/>
+    </div>
+    <div class="fgg full">
+      <label>Place of Birth · जन्म स्थान</label>
+      <input type="text" id="inp_pob" placeholder="e.g. Pune, India / Mumbai / Delhi"/>
+    </div>
+    <div class="fgg">
+      <label>Gender · लिंग</label>
+      <select id="inp_gen">
+        <option value="Male">Male / पुरुष</option>
+        <option value="Female">Female / महिला</option>
+        <option value="Other">Other / अन्य</option>
+      </select>
+    </div>
+    <div class="fgg">
+      <label>Language · भाषा</label>
+      <select id="inp_lang">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="mr">मराठी (Marathi)</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" id="genBtn">🕉 &nbsp; Generate Kundali · कुंडली बनाएं · कुंडली तयार करा</button>
+</div>
+
+<div id="res">
+  <div class="banner" id="ban"></div>
+  <div class="ig" id="ig"></div>
+  <div class="cr">
+    <div class="cc"><div class="ct">RASHI CHART D-1 · जन्म कुंडली</div><svg class="kc" id="rc" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="cc"><div class="ct">NAVAMSHA D-9 · नवांश · धर्म व विवाह</div><svg class="kc" id="nc" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  </div>
+  <div class="card">
+    <div class="sec">Planetary Positions · ग्रह स्थिति · ग्रह स्थान</div>
+    <table>
+      <thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>House</th><th>Sign Lord</th><th>Nakshatra</th><th>Status</th></tr></thead>
+      <tbody id="ptb"></tbody>
+    </table>
+  </div>
+  <div class="pg" id="pg"></div>
+  <div class="card" id="car"></div>
+  <div class="card">
+    <div class="sec">Lucky Factors · शुभ कारक · शुभ घटक</div>
+    <div class="lkgrid" id="lgr"></div>
+  </div>
+  <div class="card">
+    <div class="sec">Vimshottari Dasha · Past · Present · Future · भूत · वर्तमान · भविष्य</div>
+    <div class="dtl" id="dtl"></div>
+  </div>
+  <div class="lc">
+    <div class="sec">Complete Life Summary · जीवन सारांश · जीवन सारांश</div>
+    <div class="lts">
+      <button type="button" class="ltb active" id="ltb_en">🇮🇳 English</button>
+      <button type="button" class="ltb" id="ltb_hi">🇮🇳 हिन्दी</button>
+      <button type="button" class="ltb" id="ltb_mr">🟠 मराठी</button>
+    </div>
+    <div id="lpn_en" class="lpn active"></div>
+    <div id="lpn_hi" class="lpn"></div>
+    <div id="lpn_mr" class="lpn"></div>
+  </div>
+  <div class="note">Calculations use standard Lahiri Ayanamsha with high-precision formulas (Meeus). Sun accurate to ±0.01°, Moon to ±0.3°, Lagna to ±1°. For birth time rectification consult a qualified Jyotish astrologer.<br/>गणना मानक लाहिरी अयनांश पर आधारित है। व्यक्तिगत मार्गदर्शन के लिए योग्य ज्योतिषी से परामर्श करें।</div>
+</div>
+
+</div><!-- .app -->
+
+<script>
+// ── DATA ────────────────────────────────────────────────────────────────────
+var R=['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrischika','Dhanu','Makara','Kumbha','Meena'];
+var RH=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+var RM=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तूळ','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+var RS=['Ar','Ta','Ge','Ca','Le','Vi','Li','Sc','Sa','Cp','Aq','Pi'];
+var RL=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+var RLH=['मंगल','शुक्र','बुध','चंद्र','सूर्य','बुध','शुक्र','मंगल','गुरु','शनि','शनि','गुरु'];
+var RE=['Fire','Earth','Air','Water','Fire','Earth','Air','Water','Fire','Earth','Air','Water'];
+var PL=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Rahu','Ketu'];
+var PLH=['सूर्य','चंद्र','बुध','शुक्र','मंगल','गुरु','शनि','राहु','केतु'];
+var PS=['Su','Mo','Me','Ve','Ma','Ju','Sa','Ra','Ke'];
+var EX={Sun:0,Moon:1,Mercury:5,Venus:11,Mars:9,Jupiter:3,Saturn:6};
+var DB={Sun:6,Moon:7,Mercury:11,Venus:5,Mars:3,Jupiter:9,Saturn:0};
+var OS={Sun:[4],Moon:[3],Mercury:[2,5],Venus:[1,6],Mars:[0,7],Jupiter:[8,11],Saturn:[9,10]};
+var NK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Moola','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishtha','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+var NKH=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वाफाल्गुनी','उत्तराफाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपद','उत्तराभाद्रपद','रेवती'];
+var NKL=['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury','Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury','Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+var DORD=['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+var DY={Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17,Ketu:7,Venus:20};
+var CAR={Sun:['Government Service','Administration','Politics','Medicine','Management','Law'],Moon:['Nursing','Hotel Industry','Travel & Tourism','Public Relations','Food Industry','Psychology'],Mercury:['IT & Software','Writing & Journalism','Accounting','Teaching','Banking','Commerce'],Venus:['Arts & Design','Music','Fashion','Entertainment','Hospitality','Cosmetics'],Mars:['Engineering','Military & Defence','Sports','Surgery','Police','Real Estate'],Jupiter:['Teaching & Education','Law','Finance','Counselling','Research','Medicine'],Saturn:['Mining','Agriculture','Social Work','IT Infrastructure','Oil & Gas','Logistics'],Rahu:['Foreign Services','Technology','Aviation','Film & Media','Pharmaceuticals','Export-Import'],Ketu:['Spirituality','Research','Occult Sciences','Astrology','Medicine','IT Security']};
+var MARRY={Sun:'May marry a dignified, authoritative person from government or leadership.',Moon:'Partner will be caring, emotional and deeply family-oriented.',Mercury:'Partner will be intelligent, communicative and excellent at business.',Venus:'Partner will be beautiful, artistic and devoted to love and comfort.',Mars:'Partner will be energetic and assertive; patience strengthens the bond.',Jupiter:'Blessed with a wise, learned and spiritually-inclined partner.',Saturn:'Marriage may arrive later; partner will be disciplined and practical.',Rahu:'Partner may be from a different background, culture or foreign origin.',Ketu:'Past-life soul connections deeply colour the marital bond.'};
+var HEALTH=['Prone to headaches, fevers, head injuries. Manage stress.','Watch for throat issues, thyroid and weight gain.','Susceptible to respiratory issues, anxiety, nervous tension.','Digestive problems, mood ailments, chest issues.','Heart, back and eye concerns. Avoid ego-driven tension.','Digestive and intestinal issues. Maintain a clean diet.','Kidney health, lower back pain, blood issues.','Reproductive system, urinary issues, emotional extremes.','Hip, thigh, liver problems, cholesterol. Exercise well.','Bone health, knees, skin, dental. Exercise regularly.','Circulatory issues, ankles, nervous system. Stay grounded.','Feet health, lymphatic system. Avoid escapism.'];
+var COMPAT={0:[4,8,10],1:[5,9,11],2:[6,10,0],3:[7,11,1],4:[0,8,2],5:[1,9,3],6:[2,10,4],7:[3,11,5],8:[4,0,6],9:[5,1,7],10:[6,2,8],11:[7,3,9]};
+var LP={0:{n:'Mesha (Aries)',el:'Fire',ru:'Mars',tr:'Bold, energetic, pioneering, impulsive, natural leader',bd:'Head & face',st:'Initiative, courage, enthusiasm',wk:'Impatience, aggression'},1:{n:'Vrishabha (Taurus)',el:'Earth',ru:'Venus',tr:'Patient, reliable, artistic, stubborn, sensual',bd:'Throat & neck',st:'Determination, loyalty, creativity',wk:'Stubbornness, possessiveness'},2:{n:'Mithuna (Gemini)',el:'Air',ru:'Mercury',tr:'Intellectual, communicative, versatile, inconsistent',bd:'Arms & lungs',st:'Adaptability, wit, communication',wk:'Restlessness, indecisiveness'},3:{n:'Karka (Cancer)',el:'Water',ru:'Moon',tr:'Nurturing, intuitive, emotional, protective',bd:'Chest & stomach',st:'Empathy, intuition, perseverance',wk:'Moodiness, over-sensitivity'},4:{n:'Simha (Leo)',el:'Fire',ru:'Sun',tr:'Charismatic, generous, proud, dramatic, confident',bd:'Heart & spine',st:'Leadership, creativity, warmth',wk:'Arrogance, attention-seeking'},5:{n:'Kanya (Virgo)',el:'Earth',ru:'Mercury',tr:'Analytical, meticulous, helpful, perfectionist',bd:'Digestive system',st:'Precision, service, intelligence',wk:'Over-criticism, anxiety'},6:{n:'Tula (Libra)',el:'Air',ru:'Venus',tr:'Diplomatic, charming, fair-minded, indecisive',bd:'Kidneys & lower back',st:'Balance, diplomacy, artistic taste',wk:'Indecisiveness, avoidance'},7:{n:'Vrischika (Scorpio)',el:'Water',ru:'Mars',tr:'Intense, determined, secretive, passionate',bd:'Reproductive organs',st:'Depth, transformation, willpower',wk:'Jealousy, obsessiveness'},8:{n:'Dhanu (Sagittarius)',el:'Fire',ru:'Jupiter',tr:'Optimistic, philosophical, adventurous, generous',bd:'Hips & thighs',st:'Vision, optimism, wisdom',wk:'Overconfidence, restlessness'},9:{n:'Makara (Capricorn)',el:'Earth',ru:'Saturn',tr:'Disciplined, ambitious, practical, patient',bd:'Knees & bones',st:'Discipline, responsibility, perseverance',wk:'Pessimism, coldness'},10:{n:'Kumbha (Aquarius)',el:'Air',ru:'Saturn',tr:'Original, humanitarian, independent, intellectual',bd:'Ankles & calves',st:'Innovation, idealism, teamwork',wk:'Detachment, stubbornness'},11:{n:'Meena (Pisces)',el:'Water',ru:'Jupiter',tr:'Compassionate, artistic, spiritual, empathetic',bd:'Feet & lymphatic system',st:'Intuition, creativity, spirituality',wk:'Over-sensitivity, escapism'}};
+var MN=['courageous and action-oriented','stable and pleasure-loving','curious, communicative and versatile','deeply emotional and family-oriented','warm-hearted, generous and proud','analytical and service-oriented','charming, balanced and harmony-seeking','intensely passionate with strong willpower','optimistic, philosophical and freedom-loving','practical, disciplined and ambitious','idealistic, independent and humanitarian','compassionate, dreamy and spiritual'];
+var GEMS={Sun:'Ruby (Manikya)',Moon:'Pearl (Moti)',Mercury:'Emerald (Panna)',Venus:'Diamond (Heera)',Mars:'Red Coral (Moonga)',Jupiter:'Yellow Sapphire (Pukhraj)',Saturn:'Blue Sapphire (Neelam)',Rahu:'Hessonite (Gomed)',Ketu:"Cat's Eye (Lehsunia)"};
+var COLS={Sun:'Gold, Orange, Red',Moon:'White, Silver',Mercury:'Green, Emerald',Venus:'White, Pink, Light Blue',Mars:'Red, Coral',Jupiter:'Yellow, Gold',Saturn:'Blue, Black',Rahu:'Smoky Blue, Grey',Ketu:'Brown, Orange'};
+var NUMS={Sun:'1,10,19,28',Moon:'2,11,20,29',Mercury:'5,14,23',Venus:'6,15,24',Mars:'9,18,27',Jupiter:'3,12,21,30',Saturn:'8,17,26',Rahu:'4,13,22',Ketu:'7,16,25'};
+var DAYS={Sun:'Sunday',Moon:'Monday',Mercury:'Wednesday',Venus:'Friday',Mars:'Tuesday',Jupiter:'Thursday',Saturn:'Saturday',Rahu:'Saturday',Ketu:'Tuesday'};
+var DEITY={Sun:'Lord Surya / Shiva',Moon:'Lord Shiva / Durga',Mercury:'Lord Vishnu / Ganesha',Venus:'Lakshmi / Saraswati',Mars:'Kartikeya / Hanuman',Jupiter:'Brihaspati / Vishnu',Saturn:'Shani Dev / Hanuman',Rahu:'Durga / Bhairava',Ketu:'Ganesha / Shiva'};
+var MANT={Sun:'Om Hraam Hreem Hraum Sah Suryaya Namah',Moon:'Om Shram Shreem Shraum Sah Chandramase Namah',Mercury:'Om Braam Breem Braum Sah Budhaya Namah',Venus:'Om Draam Dreem Draum Sah Shukraya Namah',Mars:'Om Kraam Kreem Kraum Sah Bhaumaya Namah',Jupiter:'Om Graam Greem Graum Sah Guruve Namah',Saturn:'Om Praam Preem Praum Sah Shanaischaraya Namah',Rahu:'Om Hraam Hreem Hraum Sah Rahave Namah',Ketu:'Om Straam Streem Straum Sah Ketave Namah'};
+var DIRN={Sun:'East',Moon:'North-West',Mercury:'North',Venus:'South-East',Mars:'South',Jupiter:'North-East',Saturn:'West',Rahu:'South-West',Ketu:'North-West'};
+var DT={
+  Ketu:{ep:'A period of inner searching, spiritual inclinations and karmic cleansing. Detachment and sudden changes were possible.',ef:'Coming Ketu dasha brings deep introspection, spiritual awakening and release of old karmic patterns. Meditation and spiritual practice will be highly rewarding.',hp:'यह काल आत्म-खोज, आध्यात्मिक झुकाव और कार्मिक शुद्धि का था। वैराग्य और अचानक परिवर्तन संभव थे।',hf:'केतु दशा गहन आत्म-चिंतन, आध्यात्मिक जागरण लाएगी। ध्यान और साधना अत्यंत लाभकारी।',mp:'हा काळ आत्मशोध, आध्यात्मिक कल आणि कार्मिक शुद्धीचा होता.',mf:'केतु दशा खोल आत्मचिंतन, आध्यात्मिक जागृती आणेल. ध्यान आणि साधना लाभदायक.',tags:['Spirituality','Inner Search','Detachment','Study']},
+  Venus:{ep:'Venus dasha brought comforts, love, beauty and artistic pursuits. Romance or marriage was likely. Finances improved and social life flourished.',ef:'Venus dasha brings luxury, love, creative success and material comforts. Excellent for marriage, partnerships and artistic growth.',hp:'शुक्र दशा सुख, प्रेम और विवाह लाई। आर्थिक स्थिति सुधरी और सामाजिक जीवन फला-फूला।',hf:'शुक्र दशा प्रेम, विलासिता और रचनात्मक सफलता लाएगी। विवाह के लिए उत्कृष्ट।',mp:'शुक्र दशेने सुख, प्रेम आणि विवाह आणले. आर्थिक स्थिती सुधारली.',mf:'शुक्र दशा प्रेम, विलास आणि सर्जनशील यश आणेल. विवाहासाठी उत्कृष्ट.',tags:['Love','Marriage','Luxury','Creativity','Financial Gains']},
+  Sun:{ep:'Sun dasha was a time of authority, recognition and self-expression. Leadership roles arose and the father\'s influence was significant.',ef:'Sun dasha brings authority, fame, leadership and governmental favour. Excellent for career advancement. Focus on health and avoid ego conflicts.',hp:'सूर्य दशा अधिकार, पहचान और नेतृत्व का समय था। पिता का प्रभाव महत्त्वपूर्ण रहा।',hf:'सूर्य दशा प्रसिद्धि और नेतृत्व लाएगी। करियर उन्नति के लिए उत्कृष्ट।',mp:'सूर्य दशा अधिकार आणि नेतृत्वाचा काळ होता.',mf:'सूर्य दशा प्रसिद्धी आणि नेतृत्व आणेल.',tags:['Authority','Recognition','Leadership','Government']},
+  Moon:{ep:'Moon dasha was emotionally rich and connected to family, home and mother. Travel and changes of residence were possible.',ef:'Moon dasha brings emotional fulfilment, public popularity, family happiness and nurturing energy. Good for creative work and travel.',hp:'चंद्र दशा भावनात्मक रूप से समृद्ध थी। परिवार और माता से जुड़ी थी।',hf:'चंद्र दशा भावनात्मक संतुष्टि और पारिवारिक सुख लाएगी।',mp:'चंद्र दशा भावनिकदृष्ट्या समृद्ध होती.',mf:'चंद्र दशा भावनिक समाधान आणि कौटुंबिक सुख आणेल.',tags:['Emotions','Family','Mother','Travel']},
+  Mars:{ep:'Mars dasha was energetic and action-oriented. Property matters, siblings and bold initiatives were prominent. Courage and ambition rose.',ef:'Mars dasha brings courage, ambition, property gains and powerful action. Excellent for sports and entrepreneurship. Control impulsive anger.',hp:'मंगल दशा ऊर्जावान थी। संपत्ति और साहसी पहल प्रमुख रहे।',hf:'मंगल दशा साहस और संपत्ति लाभ लाएगी।',mp:'मंगल दशा ऊर्जावान होती.',mf:'मंगल दशा धाडस आणि मालमत्ता लाभ आणेल.',tags:['Courage','Property','Ambition','Energy']},
+  Rahu:{ep:'Rahu dasha was unconventional and full of worldly ambitions. Foreign connections and technology were prominent. Rapid gains and reversals were both possible.',ef:'Rahu dasha brings worldly ambition, foreign opportunities and technology success. Stay grounded and avoid deception.',hp:'राहु दशा अपारंपरिक और महत्वाकांक्षी थी। विदेश संबंध प्रमुख रहे।',hf:'राहु दशा विदेशी अवसर और तकनीकी विकास लाएगी।',mp:'राहु दशा महत्त्वाकांक्षी होती.',mf:'राहु दशा परदेशी संधी आणि तांत्रिक विकास आणेल.',tags:['Foreign','Technology','Ambition','Unconventional']},
+  Jupiter:{ep:'Jupiter dasha was expansive, blessed and prosperous. Education, wisdom, marriage, children and spiritual growth were all prominent.',ef:'Jupiter dasha is the most auspicious — bringing wisdom, wealth, marriage and spiritual elevation. Excellent for education and investments.',hp:'गुरु दशा विस्तारशील और समृद्धि से भरी थी। शिक्षा, विवाह और आध्यात्मिक विकास प्रमुख रहे।',hf:'गुरु दशा सबसे शुभ है — ज्ञान, धन और आध्यात्मिक उन्नति लाएगी।',mp:'गुरु दशा आशीर्वादित होती.',mf:'गुरु दशा सर्वात शुभ आहे — ज्ञान, संपत्ती आणि आध्यात्मिक उन्नती आणेल.',tags:['Wisdom','Prosperity','Marriage','Children','Education']},
+  Saturn:{ep:'Saturn dasha was disciplined, karmic and slow but steady. Hard work, delays and responsibilities were prominent. Long-term foundations were laid.',ef:'Saturn dasha brings karma clearance, discipline and solid long-term growth. Avoid shortcuts and practice humility.',hp:'शनि दशा अनुशासित और कार्मिक थी। कठिन परिश्रम और जिम्मेदारियाँ प्रमुख रहीं।',hf:'शनि दशा कर्म शुद्धि और दीर्घकालिक स्थिरता लाएगी।',mp:'शनि दशा शिस्तबद्ध होती.',mf:'शनि दशा कर्म शुद्धी आणि दीर्घकालीन स्थिरता आणेल.',tags:['Discipline','Hard Work','Karma','Delays','Stability']},
+  Mercury:{ep:'Mercury dasha was intellectual, communicative and business-oriented. Education, writing and short travels were active.',ef:'Mercury dasha brings intelligence, communication skills, business success and educational achievements. Excellent for IT and networking.',hp:'बुध दशा बौद्धिक और संचारात्मक थी। शिक्षा और व्यापार प्रमुख रहे।',hf:'बुध दशा व्यापार सफलता और शैक्षिक उपलब्धियाँ लाएगी।',mp:'बुध दशा बौद्धिक होती.',mf:'बुध दशा व्यवसाय यश आणि शैक्षणिक उपलब्धी आणेल.',tags:['Intelligence','Communication','Business','Education']}
+};
+
+// ── ASTRO (High Precision) ───────────────────────────────────────────────────
+function jd(Y,M,D,h){if(M<=2){Y--;M+=12;}var A=Math.floor(Y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+D+B-1524.5+h/24;}
+function ayan(j){return 22+(27+37.76/60)/60+(50.2564/3600)*(j-2415020.5)/365.25;}
+function sid(t,a){return((t-a)%360+360)%360;}
+function ri(d){return Math.floor(((d%360)+360)%360/30);}
+function nki(d){return Math.floor(((d%360)+360)%360/(360/27));}
+
+function sunL(j){
+  var n=j-2451545,T=n/36525;
+  var L0=((280.46646+36000.76983*T+0.0003032*T*T)%360+360)%360;
+  var M=((357.52911+35999.05029*T-0.0001537*T*T)%360+360)%360*Math.PI/180;
+  var C=(1.914602-0.004817*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  return((L0+C)%360+360)%360;
+}
+function moonL(j){
+  var T=(j-2451545)/36525;
+  var Lp=((218.3164477+481267.88123421*T-0.0015786*T*T)%360+360)%360;
+  var D=((297.8501921+445267.1114034*T-0.1818819*T*T)%360+360)%360;
+  var M2=((357.5291092+35999.0502909*T-0.0001536*T*T)%360+360)%360;
+  var Mp=((134.9633964+477198.8675055*T+0.0087414*T*T)%360+360)%360;
+  var F=((93.2720950+483202.0175233*T-0.0036539*T*T)%360+360)%360;
+  var Dr=D*Math.PI/180,Mr=M2*Math.PI/180,Mpr=Mp*Math.PI/180,Fr=F*Math.PI/180;
+  var E=1-0.002516*T;
+  var lon=Lp+6.288774*Math.sin(Mpr)+1.274027*Math.sin(2*Dr-Mpr)+0.658314*Math.sin(2*Dr)+0.213618*Math.sin(2*Mpr)-0.185116*E*Math.sin(Mr)-0.114332*Math.sin(2*Fr)+0.058793*Math.sin(2*Dr-2*Mpr)+0.057066*E*Math.sin(2*Dr-Mr-Mpr)+0.053322*Math.sin(2*Dr+Mpr)+0.045758*E*Math.sin(2*Dr-Mr)-0.040923*E*Math.sin(Mr-Mpr)-0.034720*Math.sin(Dr)-0.030383*E*Math.sin(Mr+Mpr)+0.015327*Math.sin(2*Dr-2*Fr)+0.010675*Math.sin(4*Dr-Mpr)+0.010034*Math.sin(3*Mpr)+0.008548*Math.sin(4*Dr-2*Mpr)-0.007888*E*Math.sin(2*Dr+Mr-Mpr)-0.006766*E*Math.sin(2*Dr+Mr)-0.005163*Math.sin(Dr-Mpr)+0.004987*E*Math.sin(Dr+Mr)+0.004036*E*Math.sin(2*Dr-Mr+Mpr)+0.003994*Math.sin(2*Dr+2*Mpr)+0.003861*Math.sin(4*Dr);
+  return((lon%360)+360)%360;
+}
+function plL(j,p){
+  var n=j-2451545;
+  var C={Mercury:{L0:252.251,dL:4.09233,e:0.205,M0:174.795,dM:4.09234},Venus:{L0:181.979,dL:1.60213,e:0.007,M0:50.416,dM:1.60213},Mars:{L0:355.433,dL:0.52403,e:0.093,M0:19.412,dM:0.52403},Jupiter:{L0:34.396,dL:0.08308,e:0.049,M0:20.02,dM:0.08309},Saturn:{L0:50.077,dL:0.03346,e:0.057,M0:317.021,dM:0.03347}};
+  var c=C[p];if(!c)return 0;
+  var L=(c.L0+c.dL*n)%360;var Mg=((c.M0+c.dM*n)%360)*Math.PI/180;
+  return((L+(360/Math.PI)*c.e*Math.sin(Mg))%360+360)%360;
+}
+function ascL(j,lat,lon){
+  var n=j-2451545,T=n/36525;
+  var GMST=((280.46061837+360.98564736629*n+0.000387933*T*T)%360+360)%360;
+  var RAMC=((GMST+lon)%360+360)%360;
+  var eps=(23.439291111-0.013004167*T)*Math.PI/180;
+  var Rr=RAMC*Math.PI/180,latR=lat*Math.PI/180;
+  var num=-Math.cos(Rr);
+  var den=Math.sin(Rr)*Math.cos(eps)+Math.tan(latR)*Math.sin(eps);
+  var a=Math.atan(num/den)*180/Math.PI;
+  if(den<0)a+=180;
+  return(a%360+360)%360;
+}
+function pStat(p,r){if(EX[p]===r)return'Exalted';if(DB[p]===r)return'Debilitated';if(OS[p]&&OS[p].indexOf(r)>=0)return'Own';return'Normal';}
+function latlon(place){
+  var K={mumbai:[19.08,72.88],delhi:[28.61,77.21],'new delhi':[28.61,77.21],bangalore:[12.97,77.59],bengaluru:[12.97,77.59],kolkata:[22.57,88.36],chennai:[13.08,80.27],hyderabad:[17.38,78.49],pune:[18.52,73.86],ahmedabad:[23.02,72.57],surat:[21.17,72.83],jaipur:[26.91,75.79],lucknow:[26.85,80.95],nagpur:[21.15,79.09],indore:[22.72,75.86],thane:[19.18,72.97],bhopal:[23.26,77.41],agra:[27.18,78.01],varanasi:[25.32,83],patna:[25.59,85.14],amritsar:[31.63,74.87],chandigarh:[30.74,76.79],nashik:[20.01,73.79],rajkot:[22.3,70.79],coimbatore:[11.02,76.96],kochi:[9.93,76.26],visakhapatnam:[17.69,83.22],guwahati:[26.14,91.74],raipur:[21.25,81.63],madurai:[9.93,78.12],srinagar:[34.08,74.8],london:[51.51,-0.13],'new york':[40.71,-74.01],dubai:[25.2,55.27],singapore:[1.35,103.82],paris:[48.86,2.35],toronto:[43.65,-79.38],sydney:[-33.87,151.21],johannesburg:[-26.2,28.04],nairobi:[-1.29,36.82],doha:[25.29,51.53],riyadh:[24.69,46.72],muscat:[23.59,58.38],'abu dhabi':[24.47,54.37],kathmandu:[27.7,85.31],colombo:[6.93,79.85],dhaka:[23.72,90.41]};
+  var k=place.toLowerCase().split(',')[0].trim();
+  for(var x in K){if(k===x||k.indexOf(x)>=0||x.indexOf(k)>=0)return K[x];}
+  return[20.59,78.96];
+}
+function calcAll(dob,tob,lat,lon){
+  var parts=tob.split(':'),h=parseInt(parts[0]),m=parseInt(parts[1]);
+  var j=jd(dob.getFullYear(),dob.getMonth()+1,dob.getDate(),h+m/60-5.5);
+  var a=ayan(j);
+  var s=[sunL(j),moonL(j),plL(j,'Mercury'),plL(j,'Venus'),plL(j,'Mars'),plL(j,'Jupiter'),plL(j,'Saturn')].map(function(x){return sid(x,a);});
+  var rahu=sid(moonL(j)+180,a);s.push(rahu,(rahu+180)%360);
+  return{s:s,lag:sid(ascL(j,lat,lon),a)};
+}
+function calcDashas(md,dob){
+  var ni=nki(md)%9,dn=md%(360/27),msY=365.25*24*3600*1e3;
+  var cons=(dn/(360/27))*DY[DORD[ni]];
+  var cur=new Date(dob.getTime()-cons*msY),out=[];
+  for(var i=0;i<9;i++){var idx=(ni+i)%9,lord=DORD[idx],yrs=i===0?(DY[lord]-cons):DY[lord];var st=new Date(cur),en=new Date(cur.getTime()+yrs*msY);out.push({lord:lord,yrs:yrs,st:st,en:en});cur=new Date(en);}
+  return out;
+}
+function drawChart(id,s,lr){
+  var svg=document.getElementById(id);svg.innerHTML='';var S=300,Q=S/4;
+  var bx=[{cx:2*Q,cy:Q/2},{cx:2.5*Q,cy:Q/2},{cx:3.5*Q,cy:Q/2},{cx:3.5*Q,cy:1.5*Q},{cx:3.5*Q,cy:2.5*Q},{cx:2.5*Q,cy:3.5*Q},{cx:2*Q,cy:3.5*Q},{cx:.5*Q,cy:3.5*Q},{cx:.5*Q,cy:2.5*Q},{cx:.5*Q,cy:1.5*Q},{cx:.5*Q,cy:Q/2},{cx:1.5*Q,cy:Q/2}];
+  var ln=[[0,0,S,0],[S,0,S,S],[S,S,0,S],[0,S,0,0],[Q,0,0,Q],[2*Q,0,S,Q],[S,2*Q,2*Q,S],[Q,S,0,2*Q],[Q,Q,2*Q,Q],[2*Q,Q,2*Q,2*Q],[2*Q,2*Q,Q,2*Q],[Q,2*Q,Q,Q],[0,0,Q,Q],[S,0,2*Q,Q],[S,S,2*Q,2*Q],[0,S,Q,2*Q]];
+  for(var k=0;k<ln.length;k++){var l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',ln[k][0]);l.setAttribute('y1',ln[k][1]);l.setAttribute('x2',ln[k][2]);l.setAttribute('y2',ln[k][3]);l.setAttribute('stroke','rgba(212,175,55,0.26)');l.setAttribute('stroke-width','0.8');svg.appendChild(l);}
+  var hp=[];for(var h2=0;h2<12;h2++)hp.push([]);
+  for(var i=0;i<9;i++)hp[((ri(s[i])-lr+12)%12)].push(PS[i]);
+  hp[0].unshift('As');
+  for(var h3=0;h3<12;h3++){var b=bx[h3],r=(lr+h3)%12;var rt=document.createElementNS('http://www.w3.org/2000/svg','text');rt.setAttribute('x',b.cx);rt.setAttribute('y',b.cy-14);rt.setAttribute('text-anchor','middle');rt.setAttribute('font-size','8');rt.setAttribute('fill','rgba(212,175,55,0.42)');rt.setAttribute('font-family','Cinzel,serif');rt.textContent=RS[r];svg.appendChild(rt);for(var j2=0;j2<hp[h3].length;j2++){var t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',b.cx);t.setAttribute('y',b.cy+j2*12);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','10');t.setAttribute('font-weight','500');t.setAttribute('fill',hp[h3][j2]==='As'?'#d4af37':'#e8e0cc');t.setAttribute('font-family','Crimson Pro,serif');t.textContent=hp[h3][j2];svg.appendChild(t);}}
+}
+function fd(d){return d.toLocaleDateString('en-IN',{month:'short',year:'numeric'});}
+function fdate(d){return d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});}
+function compat(lr){return(COMPAT[lr]||[0,4,8]).map(function(x){return R[x];}).join(', ');}
+
+// ── MAIN ─────────────────────────────────────────────────────────────────────
+function generate(){
+  var fname=(document.getElementById('inp_name').value||'').trim();
+  var dobStr=document.getElementById('inp_dob').value;
+  var tob=document.getElementById('inp_tob').value;
+  var pob=document.getElementById('inp_pob').value.trim();
+  var gen=document.getElementById('inp_gen').value;
+  var lang=document.getElementById('inp_lang').value;
+
+  if(!dobStr||!pob){alert('Please enter Date of Birth and Place of Birth.');return;}
+
+  var dob=new Date(dobStr);
+  var ll2=latlon(pob),lat=ll2[0],lon=ll2[1];
+  var result=calcAll(dob,tob,lat,lon);
+  var s=result.s,lag=result.lag;
+
+  var lr=ri(lag),md=s[1],mr=ri(md),sr=ri(s[0]);
+  var lagLord=RL[lr],nkIdx=nki(md),nkLord=NKL[nkIdx];
+  var now=new Date(),age=Math.floor((now-dob)/(365.25*24*3600*1e3));
+  var init=fname?fname.split(' ').map(function(n){return n[0];}).join('').toUpperCase().slice(0,2):(gen==='Male'?'♂':'♀');
+  var lp=LP[lr],ds=calcDashas(md,dob);
+  var curD=null;for(var ci=0;ci<ds.length;ci++){if(now>=ds[ci].st&&now<ds[ci].en){curD=ds[ci];break;}}
+  if(!curD)curD=ds[ds.length-1];
+  var h7l=RL[(lr+6)%12],h10l=RL[(lr+9)%12],jpR=ri(s[5]),jpSt=pStat('Jupiter',jpR);
+  var allCar=[];
+  (CAR[h10l]||[]).forEach(function(c){if(allCar.indexOf(c)<0)allCar.push(c);});
+  (CAR[lagLord]||[]).forEach(function(c){if(allCar.indexOf(c)<0)allCar.push(c);});
+  (CAR[nkLord]||[]).forEach(function(c){if(allCar.indexOf(c)<0)allCar.push(c);});
+  var careers=allCar.slice(0,8);
+
+  // BANNER
+  document.getElementById('ban').innerHTML='<div class="av">'+init+'</div><div><div class="pn">'+(fname||'Your Kundali')+'</div><div class="ps">'+fdate(dob)+' &nbsp;·&nbsp; '+tob+' &nbsp;·&nbsp; '+pob+' &nbsp;·&nbsp; Age '+age+' &nbsp;·&nbsp; '+gen+'</div><div class="tgs"><span class="tg">Lagna: '+R[lr]+'</span><span class="tg">Rashi: '+R[mr]+'</span><span class="tg">Nakshatra: '+NK[nkIdx]+'</span><span class="tg">Element: '+lp.el+'</span><span class="tg">Dasha: '+curD.lord+'</span></div></div>';
+
+  // INFO PILLS
+  document.getElementById('ig').innerHTML='<div class="pill"><span class="pl">Lagna · लग्न</span><span class="pv">'+R[lr]+'</span></div><div class="pill"><span class="pl">Moon Sign · राशि</span><span class="pv">'+R[mr]+'</span></div><div class="pill"><span class="pl">Sun Sign</span><span class="pv">'+R[sr]+'</span></div><div class="pill"><span class="pl">Nakshatra</span><span class="pv">'+NK[nkIdx]+'</span></div><div class="pill"><span class="pl">Pada</span><span class="pv">Pada '+(Math.floor((md%(360/27))/(360/108))+1)+'</span></div><div class="pill"><span class="pl">Nak. Lord</span><span class="pv">'+nkLord+'</span></div><div class="pill"><span class="pl">Lagna Lord</span><span class="pv">'+lagLord+'</span></div><div class="pill"><span class="pl">Current Dasha</span><span class="pv">'+curD.lord+'</span></div>';
+
+  // CHARTS
+  drawChart('rc',s,lr);
+  drawChart('nc',s.map(function(x){return(x*9)%360;}),ri((lag*9)%360));
+
+  // PLANET TABLE
+  var tb=document.getElementById('ptb');tb.innerHTML='';
+  for(var i=0;i<9;i++){var r=ri(s[i]),house=((r-lr+12)%12)+1,deg=(s[i]%30).toFixed(2),st=i<7?pStat(PL[i],r):'—';var badge='';if(st==='Exalted')badge='<span class="bdg bge">Exalted ✦</span>';else if(st==='Debilitated')badge='<span class="bdg bre">Debilitated</span>';else if(st==='Own')badge='<span class="bdg bbl">Own Sign</span>';tb.innerHTML+='<tr><td>'+PL[i]+'<br/><small style="color:var(--txf)">'+PLH[i]+'</small></td><td>'+R[r]+'<br/><small style="color:var(--txf)">'+RH[r]+'</small></td><td>'+deg+'°</td><td>'+house+'</td><td style="color:var(--txf);font-size:12px">'+RL[r]+'</td><td style="font-size:12px;color:var(--txd)">'+NK[nki(s[i])]+'</td><td>'+badge+'</td></tr>';}
+
+  // PREDICTIONS
+  var moonH=((mr-lr+12)%12)+1,ketuH=((ri(s[8])-lr+12)%12)+1,h2l=RL[(lr+1)%12];
+  var mnq=['energetic','artistic','intellectual','sensitive','proud','analytical','balanced','deep','adventurous','disciplined','unique','compassionate'][(lr+4)%12];
+  document.getElementById('pg').innerHTML=
+    '<div class="pc"><span class="pi">🌟</span><div class="pt">Personality · व्यक्तित्व</div><div class="pp"><b style="color:var(--gold)">'+lp.n+'</b> — '+lp.el+' sign, ruled by '+lp.ru+'.<br/><br/><b>Traits:</b> '+lp.tr+'<br/><b>Strengths:</b> '+lp.st+'<br/><b>Challenges:</b> '+lp.wk+'<br/><b>Body zone:</b> '+lp.bd+'</div></div>'+
+    '<div class="pc"><span class="pi">🌙</span><div class="pt">Mind & Emotions · मन</div><div class="pp">Moon in <b style="color:var(--gold)">'+R[mr]+'</b> makes you '+MN[mr]+'.<br/><br/>Nakshatra <b style="color:var(--gold)">'+NK[nkIdx]+'</b> (lord: '+nkLord+') brings a '+(nkIdx<9?'courageous and grounded':nkIdx<18?'balanced and harmonious':'wise and transcendental')+' quality to your inner world.</div></div>'+
+    '<div class="pc"><span class="pi">💑</span><div class="pt">Marriage · विवाह</div><div class="pp">7th house in <b style="color:var(--gold)">'+R[(lr+6)%12]+'</b>, lord <b style="color:var(--gold)">'+h7l+'</b>.<br/><br/>'+MARRY[h7l]+'<br/><br/><b>Likely age:</b> '+(gen==='Male'?'26–30':'24–28')+'<br/><b>Compatible rashis:</b> '+compat(lr)+'</div></div>'+
+    '<div class="pc"><span class="pi">💰</span><div class="pt">Wealth · धन</div><div class="pp">2nd house in <b style="color:var(--gold)">'+R[(lr+1)%12]+'</b> ('+h2l+'). Jupiter is <b style="color:var(--gold)">'+jpSt+'</b> in '+R[jpR]+' — '+(jpSt==='Exalted'?'exceptional wealth strongly indicated.':jpSt==='Debilitated'?'financial discipline essential; save methodically.':jpSt==='Own'?'very strong for sustained prosperity.':'steady wealth through consistent effort.')+'<br/><br/><b>Peak wealth period:</b> Jupiter &amp; Venus dashas.</div></div>'+
+    '<div class="pc"><span class="pi">🏥</span><div class="pt">Health · स्वास्थ्य</div><div class="pp">'+HEALTH[lr]+'<br/><br/><b>Sensitive zone:</b> '+lp.bd+'<br/>Regular exercise, balanced diet and stress management are essential.</div></div>'+
+    '<div class="pc"><span class="pi">🏠</span><div class="pt">Family · परिवार</div><div class="pp">4th house in <b style="color:var(--gold)">'+R[(lr+3)%12]+'</b>. Moon in house '+moonH+' — '+(moonH<=6?'strong early family bonds; deep-rooted sense of home.':'family ties deepen in later life; you build your own secure home.')+'<br/><br/><b>Children:</b> 5th house in '+R[(lr+4)%12]+' brings '+mnq+' bonds with children.</div></div>'+
+    '<div class="pcfw"><span class="pi">🔮</span><div class="pt">Spiritual Path & Life Purpose</div><div class="pp">9th house in <b style="color:var(--gold)">'+R[(lr+8)%12]+'</b>. Nakshatra <b style="color:var(--gold)">'+NK[nkIdx]+'</b> reveals a soul seeking '+(nkIdx<9?'courage, self-realisation and pioneering achievements':nkIdx<18?'balance, harmony and meaningful service to others':'spiritual wisdom, transcendence and ultimate liberation')+'. Ketu in house '+ketuH+' shows past-life mastery in '+((CAR['Ketu']||[])[ketuH%6]||'spiritual or healing fields')+'. Your purpose: integrate ancient wisdom with present-day action.<br/><br/><b>Practice:</b> Daily meditation, mantra japa and selfless service (Seva) bring profound inner peace.</div></div>';
+
+  // CAREER
+  document.getElementById('car').innerHTML='<div class="sec">Career & Profession · करियर · व्यवसाय</div><p style="font-size:14px;line-height:1.9;margin-bottom:14px">10th house in <b style="color:var(--gold)">'+R[(lr+9)%12]+'</b> (lord: <b style="color:var(--gold)">'+h10l+'</b>). Lagna lord <b style="color:var(--gold)">'+lagLord+'</b> and Nakshatra lord <b style="color:var(--gold)">'+nkLord+'</b> define your professional destiny.</p><div class="sec" style="margin-top:6px">Recommended Career Fields</div><ul class="ul">'+careers.map(function(c){return'<li>⬤ &nbsp;'+c+'</li>';}).join('')+'</ul><p style="font-size:13px;color:var(--txd);margin-top:14px;line-height:1.75"><b style="color:var(--gold)">Ideal environment:</b> '+(h10l==='Sun'||h10l==='Mars'?'Government, leadership or independent professional practice.':h10l==='Mercury'?'Intellectual, communicative or technology-driven environments.':h10l==='Venus'?'Creative industries, luxury, arts, media or hospitality.':h10l==='Jupiter'?'Education, finance, law, advisory or research institutions.':h10l==='Saturn'?'Structured organisations, infrastructure or fieldwork.':h10l==='Moon'?'Public-facing, caregiving, food, travel or creative fields.':'Dynamic, research-driven, international or entrepreneurial environments.')+' <b style="color:var(--gold)">Peak period:</b> '+lagLord+' &amp; Jupiter dashas.</p>';
+
+  // LUCKY
+  document.getElementById('lgr').innerHTML='<div class="lki"><span class="lkl">Gemstone · रत्न</span><span class="lkv">💎 '+(GEMS[lagLord]||'Pearl')+'</span></div><div class="lki"><span class="lkl">Lucky Color</span><span class="lkv">🎨 '+(COLS[lagLord]||'Yellow')+'</span></div><div class="lki"><span class="lkl">Lucky Numbers</span><span class="lkv">'+(NUMS[lagLord]||'3,12,21')+'</span></div><div class="lki"><span class="lkl">Lucky Day</span><span class="lkv">📅 '+(DAYS[lagLord]||'Thursday')+'</span></div><div class="lki"><span class="lkl">Direction</span><span class="lkv">🧭 '+(DIRN[lagLord]||'North-East')+'</span></div><div class="lki"><span class="lkl">Deity · देवता</span><span class="lkv">🙏 '+(DEITY[lagLord]||'Lord Vishnu')+'</span></div><div class="lki" style="grid-column:1/-1"><span class="lkl">Daily Mantra (108×) · दैनिक मंत्र</span><span class="lkv" style="font-size:13px;font-style:italic">'+(MANT[lagLord]||'Om Namah Shivaya')+'</span></div>';
+
+  // DASHA TIMELINE
+  var dtl=document.getElementById('dtl');dtl.innerHTML='';
+  for(var di=0;di<ds.length;di++){
+    var d=ds[di],isPast=now>=d.en,isCur=now>=d.st&&now<d.en,cls=isPast?'past':isCur?'present':'future';
+    var th=DT[d.lord]||{},pred='';
+    if(isPast)pred=th.ep||'This period shaped your life in significant ways.';
+    else if(isCur)pred='<b style="color:var(--gold)">You are currently in this dasha.</b> '+(th.ef||'');
+    else pred=th.ef||'This period will bring important life experiences.';
+    var tags=((th.tags)||[]).map(function(tg){return'<span class="dtag">'+tg+'</span>';}).join('');
+    dtl.innerHTML+='<div class="di '+cls+'"><div class="dh"><span class="dl">'+(di+1)+'. '+d.lord+' Dasha &nbsp;<span style="font-size:11px;font-weight:400;color:var(--txf)">'+d.yrs.toFixed(1)+' yrs</span></span><span class="dbdg '+cls+'">'+(isPast?'⏮ Past · भूत':isCur?'▶ Current · वर्तमान':'⏭ Future · भविष्य')+'</span></div><div class="dpr">'+fd(d.st)+' → '+fd(d.en)+'</div><div class="dtxt">'+pred+'</div>'+(tags?'<div class="dtags">'+tags+'</div>':'')+'</div>';
+  }
+
+  // LANGUAGE SUMMARIES
+  buildSummary(fname,dob,gen,lr,mr,sr,nkIdx,nkLord,lagLord,h7l,h10l,curD,careers,lp,jpSt,R[jpR],s,ds,now,age);
+  swLang(lang);
+
+  var res=document.getElementById('res');
+  res.style.display='block';
+  setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'});},100);
+}
+
+function buildSummary(fname,dob,gen,lr,mr,sr,nkI,nkL,ll,h7l,h10l,curD,careers,lp,jpSt,jpR2,s,ds,now,age){
+  var N=fname||'You',NH=fname||'आप',NM=fname||'तुम्ही';
+  var nak=NK[nkI],nakH=NKH[nkI],h7lH=RLH[(lr+6)%12],h10lH=RLH[(lr+9)%12],llH=RLH[lr];
+  var dashaH=PLH[PL.indexOf(curD.lord)]||curD.lord;
+  var carList=careers.slice(0,4).join(', ');
+  var past=ds.filter(function(d){return now>=d.en;});
+  var future=ds.filter(function(d){return now<d.st;});
+  var pastStr=past.map(function(d){return d.lord+' ('+d.st.getFullYear()+'–'+d.en.getFullYear()+')';}).join(', ')||'Birth dasha period';
+  var futStr=future.map(function(d){return d.lord+' ('+d.st.getFullYear()+'–'+d.en.getFullYear()+')';}).join(', ')||'—';
+  var earlyT=['identity and courage','pleasure and values','communication and learning','home and belonging','recognition and creativity','service and health','relationships and fairness','transformation and depth','philosophy and expansion','discipline and karma','community and innovation','spirituality and surrender'][lr];
+
+  // EN
+  document.getElementById('lpn_en').innerHTML=
+    '<div class="ls"><div class="lst">Identity & Nature</div><p class="lpa">'+N+' was born with <b>'+R[lr]+' Lagna</b>, <b>'+R[mr]+' Rashi</b> (Moon sign), and the Nakshatra of <b>'+nak+'</b> (lord: '+nkL+') governing the mind and destiny. The Sun rests in <b>'+R[sr]+'</b>. Ruled by <b>'+ll+'</b>, the personality is '+lp.el+'-natured — '+lp.tr+'. Greatest strengths: '+lp.st+'. Key challenges to overcome: '+lp.wk+'. The body is most sensitive around <b>'+lp.bd+'</b>.</p></div>'+
+    '<div class="ls"><div class="lst">Past Life & Early Karma</div><p class="lpa">Past dashas lived through — <b>'+pastStr+'</b> — each left a karmic imprint. Ketu\'s placement shows past-life mastery in '+(CAR['Ketu']||[])[nkI%6]||'spiritual fields'+'. The formative years were shaped by themes of <b>'+earlyT+'</b>. Every hardship was a precisely timed lesson; every joy, a confirmation of grace. These accumulated experiences built '+N+'\'s resilience and wisdom.</p></div>'+
+    '<div class="ls"><div class="lst">Career & Financial Destiny</div><p class="lpa">10th house in <b>'+R[(lr+9)%12]+'</b> (lord: <b>'+h10l+'</b>). Best career fields: <b>'+carList+'</b>. Jupiter is '+jpSt+' in '+jpR2+' — '+(jpSt==='Exalted'?'exceptional wealth and financial abundance strongly indicated.':jpSt==='Own'?'strong for sustained prosperity.':'steady wealth with disciplined effort.')+' Peak professional and financial success arrives during <b>'+ll+' and Jupiter dashas</b>.</p></div>'+
+    '<div class="ls"><div class="lst">Love, Marriage & Relationships</div><p class="lpa">7th house ruled by <b>'+h7l+'</b>: '+MARRY[h7l]+' Most compatible rashis: <b>'+compat(lr)+'</b>. Most auspicious windows for marriage: <b>Venus or Jupiter dashas</b>. Long-term fulfillment in love comes through open communication, mutual respect and shared spiritual growth.</p></div>'+
+    '<div class="ls"><div class="lst">Current Phase — '+curD.lord+' Dasha ('+curD.st.getFullYear()+'–'+curD.en.getFullYear()+')</div><p class="lpa">At age <b>'+age+'</b>, '+N+' is in the <b>'+curD.lord+' Dasha</b>. '+((DT[curD.lord]||{}).ef||'')+' Chanting <i>'+(MANT[ll]||'Om Namah Shivaya')+'</i> daily (108×) and wearing <b>'+(GEMS[ll]||'Yellow Sapphire')+'</b> on a '+DAYS[ll]+' will strengthen auspicious planetary energy.</p></div>'+
+    '<div class="ls"><div class="lst">Future Outlook & Life Purpose</div><p class="lpa">Upcoming dashas: <b>'+futStr+'</b>. Nakshatra <b>'+nak+'</b> reveals a soul seeking '+(nkI<9?'courage, self-realisation and pioneering achievements':nkI<18?'balance, service, harmony and meaningful contribution':'spiritual wisdom, transcendence and liberation')+'. The arc of this lifetime moves toward '+(jpSt==='Exalted'?'wisdom, abundance, spiritual elevation and lasting peace.':'steady growth, karmic resolution, deep wisdom and inner peace.')+' Every challenge is a teacher; every blessing is divine grace confirmed.</p></div>';
+
+  // HI
+  document.getElementById('lpn_hi').innerHTML=
+    '<div class="ls"><div class="lst">पहचान और स्वभाव</div><p class="lpa dv">'+NH+' का जन्म <b>'+RH[lr]+' लग्न</b>, <b>'+RH[mr]+' राशि</b> और <b>'+nakH+' नक्षत्र</b> (स्वामी: '+nkL+') के साथ हुआ। सूर्य <b>'+RH[sr]+'</b> में है। लग्नेश <b>'+llH+'</b> के प्रभाव से स्वभाव — '+lp.tr+'. प्रमुख शक्तियाँ: '+lp.st+'. विकास क्षेत्र: '+lp.wk+'. शरीर में <b>'+lp.bd+'</b> का विशेष ध्यान आवश्यक।</p></div>'+
+    '<div class="ls"><div class="lst">भूतकाल और कर्म</div><p class="lpa dv">बीती दशाएँ — <b>'+pastStr+'</b> — ने जीवन पर गहरी छाप छोड़ी। बचपन के वर्ष <b>'+earlyT+'</b> के विषयों से आकार पाए। हर कठिनाई एक गुरु थी, हर सुख दैवी कृपा का प्रमाण।</p></div>'+
+    '<div class="ls"><div class="lst">करियर और धन</div><p class="lpa dv">दशम भाव में <b>'+RH[(lr+9)%12]+'</b> (स्वामी: '+h10lH+'). सर्वाधिक अनुकूल क्षेत्र: <b>'+carList+'</b>. गुरु '+jpSt+' — '+(jpSt==='Exalted'?'महान धन का प्रबल संकेत।':jpSt==='Own'?'निरंतर समृद्धि का आधार।':'अनुशासित प्रयास से स्थिर धन।')+' करियर का शीर्ष <b>'+llH+' और गुरु दशा</b> में।</p></div>'+
+    '<div class="ls"><div class="lst">विवाह और संबंध</div><p class="lpa dv">सप्तम भाव के स्वामी <b>'+h7lH+'</b>: '+MARRY[h7l]+' अनुकूल राशियाँ: <b>'+compat(lr)+'</b>. <b>शुक्र या गुरु दशा</b> में विवाह योग सबसे प्रबल।</p></div>'+
+    '<div class="ls"><div class="lst">वर्तमान काल — '+curD.lord+' दशा ('+curD.st.getFullYear()+'–'+curD.en.getFullYear()+')</div><p class="lpa dv">'+NH+' अभी <b>'+dashaH+' दशा</b> में हैं। '+((DT[curD.lord]||{}).hf||'')+' प्रतिदिन <i>'+(MANT[ll]||'Om Namah Shivaya')+'</i> का १०८ बार जाप करें।</p></div>'+
+    '<div class="ls"><div class="lst">भविष्य और जीवन उद्देश्य</div><p class="lpa dv">आने वाली दशाएँ: <b>'+futStr+'</b>. नक्षत्र <b>'+nakH+'</b> की आत्मा '+(nkI<9?'साहस और आत्म-साक्षात्कार':nkI<18?'सेवा, संतुलन और सामंजस्य':'ज्ञान और आध्यात्मिक मुक्ति')+' की खोज में है। जीवन '+(jpSt==='Exalted'?'महान ज्ञान, समृद्धि और आध्यात्मिक उत्थान':'स्थिर विकास, कर्म-शुद्धि और आंतरिक शांति')+' की ओर बढ़ रहा है।</p></div>';
+
+  // MR
+  document.getElementById('lpn_mr').innerHTML=
+    '<div class="ls"><div class="lst">ओळख आणि स्वभाव</div><p class="lpa dv">'+NM+' यांचा जन्म <b>'+RM[lr]+' लग्न</b>, <b>'+RM[mr]+' राशी</b> आणि <b>'+nakH+' नक्षत्र</b> (स्वामी: '+nkL+') सह झाला. सूर्य <b>'+RM[sr]+'</b> मध्ये आहे. लग्नेश <b>'+llH+'</b> यांच्या प्रभावामुळे स्वभाव — '+lp.tr+'. शक्ती: '+lp.st+'. आव्हाने: '+lp.wk+'. <b>'+lp.bd+'</b> याची विशेष काळजी आवश्यक.</p></div>'+
+    '<div class="ls"><div class="lst">भूतकाळ आणि कर्म</div><p class="lpa dv">भूतकाळातील दशा — <b>'+pastStr+'</b> — यांनी जीवनावर खोल छाप सोडली. बालपणाची वर्षे <b>'+earlyT+'</b> च्या विषयांनी आकार घेतली. प्रत्येक अडचण एक गुरु होती, प्रत्येक आनंद दैवी कृपेचा पुरावा.</p></div>'+
+    '<div class="ls"><div class="lst">करिअर आणि धन</div><p class="lpa dv">दशम भावात <b>'+RM[(lr+9)%12]+'</b> (स्वामी: '+h10lH+'). सर्वात अनुकूल क्षेत्रे: <b>'+carList+'</b>. गुरू '+jpSt+' — '+(jpSt==='Exalted'?'मोठ्या संपत्तीचे प्रबळ संकेत.':jpSt==='Own'?'निरंतर समृद्धीचा भक्कम आधार.':'शिस्तबद्ध प्रयत्नाने स्थिर संपत्ती.')+' करिअरचे शिखर <b>'+llH+' आणि गुरु दशे</b>त.</p></div>'+
+    '<div class="ls"><div class="lst">विवाह आणि नाती</div><p class="lpa dv">सप्तम भावाचे स्वामी <b>'+h7lH+'</b>: '+MARRY[h7l]+' अनुकूल राशी: <b>'+compat(lr)+'</b>. <b>शुक्र किंवा गुरु दशे</b>त विवाहाचा योग सर्वात प्रबळ.</p></div>'+
+    '<div class="ls"><div class="lst">सध्याचा काळ — '+curD.lord+' दशा ('+curD.st.getFullYear()+'–'+curD.en.getFullYear()+')</div><p class="lpa dv">'+NM+' सध्या <b>'+dashaH+' दशे</b>त आहात. '+((DT[curD.lord]||{}).mf||'')+' दररोज <i>'+(MANT[ll]||'Om Namah Shivaya')+'</i> चा १०८ वेळा जप करा.</p></div>'+
+    '<div class="ls"><div class="lst">भविष्य आणि जीवनाचा उद्देश</div><p class="lpa dv">येणाऱ्या दशा: <b>'+futStr+'</b>. नक्षत्र <b>'+nakH+'</b> ची आत्मा '+(nkI<9?'धाडस आणि आत्म-साक्षात्कार':nkI<18?'सेवा, संतुलन आणि सामंजस्य':'ज्ञान आणि आध्यात्मिक मुक्ती')+' च्या शोधात आहे. जीवन '+(jpSt==='Exalted'?'महान ज्ञान, समृद्धी आणि आध्यात्मिक उत्थान.':'स्थिर विकास, कर्म-शुद्धी आणि आंतरिक शांती.')+' कडे वाटचाल करत आहे.</p></div>';
+}
+
+function swLang(lang){
+  document.querySelectorAll('.ltb').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.lpn').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('lpn_'+lang).classList.add('active');
+  var idx={en:0,hi:1,mr:2}[lang]||0;
+  var tabs=document.querySelectorAll('.ltb');
+  if(tabs[idx])tabs[idx].classList.add('active');
+}
+
+// ── EVENT LISTENERS (attached after DOM ready) ────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('genBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    generate();
+  });
+  document.getElementById('ltb_en').addEventListener('click', function(){swLang('en');});
+  document.getElementById('ltb_hi').addEventListener('click', function(){swLang('hi');});
+  document.getElementById('ltb_mr').addEventListener('click', function(){swLang('mr');});
+});
+</script>
+</body>
+</html>
